@@ -1,0 +1,30 @@
+<div class="user-table-container">
+  <table class="user-table" *ngIf="users && users.length > 0; else noUsers">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Health Profile</th>
+        <th>Activities</th>
+        <th>Meal Plans</th>
+        <th>Workout Plans</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.id }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.role }}</td>
+        <td>{{ user.healthProfile ? '✔️' : '❌' }}</td>
+        <td>{{ user.activities?.length ?? 0 }}</td>
+        <td>{{ user.mealPlans?.length ?? 0 }}</td>
+        <td>{{ user.workoutPlans?.length ?? 0 }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noUsers>
+    <p>No users found.</p>
+  </ng-template>
+</div>
